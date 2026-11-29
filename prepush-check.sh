@@ -25,7 +25,7 @@ for f in src/shared/*.js src/background/*.js src/content/*.js src/popup/*.js src
     fail=1
   fi
 done
-check "bash -n scripts/pack-firefox.sh" "pack-firefox.sh bash syntax"
+check "bash -n scripts/pack-chrome.sh scripts/pack-firefox.sh scripts/pack-all.sh" "pack scripts bash syntax"
 check "python3 -m py_compile scripts/clean_wordbank.py tests/e2e.py" "python scripts syntax"
 
 # 2. JSON validity

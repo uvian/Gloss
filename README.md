@@ -38,16 +38,18 @@
 │   ├── content/           # 中文分词/英文词形还原、替换/标注/翻译三引擎、输入框译英、双端 Shadow DOM UI、SPA 路由感知
 │   ├── popup/             # 桌面 380px / 移动自适应控制弹窗（自定义模型 Combobox、Firefox 权限引导）
 │   └── dashboard/         # 响应式学习中心（30天热力图、闪卡/拼写/填空训练、批量导入、Anki导出、暗色主题）
-├── scripts/               # clean_wordbank.py 词库清洗脚本、pack-firefox.sh Firefox .xpi 打包脚本
+├── scripts/               # clean_wordbank.py 词库清洗，pack-chrome.sh / pack-firefox.sh / pack-all.sh 双端打包脚本
 └── tests/                 # Node 原生 node:test 单元测试 + Playwright 桌面/移动双端 Chromium MV3 E2E 测试
 ```
 
-## 开发与校验
+## 开发与打包发布
 
 ```bash
-./prepush-check.sh       # 语法校验 + 跨端 Manifest 检查 + 全部单元测试
-python3 tests/e2e.py     # Playwright 真实 Chromium MV3 桌面 + 移动端双端 E2E 验收
-./scripts/pack-firefox.sh # 打包生成 Firefox / Firefox Android .xpi
+./prepush-check.sh         # 语法校验 + 双端 Manifest 检查 + 全部单元测试
+python3 tests/e2e.py       # Playwright 真实 Chromium MV3 桌面 + 移动端双端 E2E 验收
+./scripts/pack-all.sh      # 同时打包 Chrome (.zip) 与 Firefox 桌面/安卓 (.xpi) 发布包
+./scripts/pack-chrome.sh   # 仅打包 Chrome / Edge / Brave (.zip)
+./scripts/pack-firefox.sh  # 仅打包 Firefox 桌面 / 安卓 (.xpi)
 ```
 
 ## 开源协议
